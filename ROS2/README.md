@@ -33,6 +33,13 @@ Development of the robot's software, simulation, control, localization, and auto
 
 **Evidence:**
 
+**Gazebo Simulation**
+
+![Robot in Gazebo](<./Evidence/Screenshot 2026-12-08 193756.png>)
+
+**Keyboard Teleoperation**
+
+![Robot Teleoperation](<./Evidence/Recording 2026-12-08 194108.gif>)
 
 
 ## Upcoming Work
