@@ -39,7 +39,7 @@ Development of the robot's software, simulation, control, localization, and auto
 
 **Keyboard Teleoperation**
 
-![Robot Teleoperation](<./Evidence/Recording 2026-12-08 194108.gif>)
+![Robot Teleoperation](<./Evidence/ezgif-74e767974417ee1a.gif>)
 
 
 ## Upcoming Work
