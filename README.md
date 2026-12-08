@@ -41,7 +41,7 @@ Each section contains its own progress updates, implementation evidence, upcomin
 |---|---|---|
 | [ROS 2](ROS2/README.md) | Simulation, control, localization, SLAM, and navigation | In Progress |
 | [Computer Vision](Computer_vision/README.md) | Image processing, object detection, and visual perception | In Progress |
-| [3D Design](3D_Design/README.md) | Robot modeling and mechanical design | In Progress |
+| [3D Design](3D_design/README.md) | Robot modeling and mechanical design | In Progress |
 | [Embedded Systems](Embedded_systems/README.md) | Microcontrollers, motor control, and sensor interfacing | In Progress |
 
 ## Project Development Approach
