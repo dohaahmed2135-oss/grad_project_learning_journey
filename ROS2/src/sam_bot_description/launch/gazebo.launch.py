@@ -1,5 +1,6 @@
 import os
 from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     IncludeLaunchDescription,
@@ -11,7 +12,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
-
+pkg_share = get_package_share_directory('sam_bot_description')
 
 def generate_launch_description():
     pkg = get_package_share_directory('sam_bot_description')
@@ -30,7 +31,7 @@ def generate_launch_description():
                 'gz_sim.launch.py',
             )
         ),
-        launch_arguments={'gz_args': '-r empty.sdf'}.items(),
+        launch_arguments={'gz_args': ['-r ', os.path.join(pkg_share, 'world', 'sam_world.sdf')]}.items()
     )
 
     rsp = Node(
@@ -57,12 +58,14 @@ def generate_launch_description():
     )
 
     bridge = Node(
-        package='ros_gz_bridge',
-        executable='parameter_bridge',
-        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
-        parameters=[{'use_sim_time': True}],
-        output='screen',
-    )
+    package='ros_gz_bridge',
+    executable='parameter_bridge',
+    parameters=[{
+        'config_file': os.path.join(pkg_share, 'config', 'bridge.yaml'),
+        'use_sim_time': True,
+    }],
+    output='screen',
+)
 
     jsb = Node(
         package='controller_manager',

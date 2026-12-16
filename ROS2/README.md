@@ -12,7 +12,7 @@ Development of the robot's software, simulation, control, localization, and auto
 | Gazebo simulation | Completed |
 | ROS 2 Control | Completed |
 | Keyboard teleoperation | Completed |
-| Sensor integration | Planned |
+| Sensor integration | Completed |
 | EKF sensor fusion | Planned |
 | SLAM | Planned |
 | Nav2 | Planned |
@@ -41,10 +41,12 @@ Development of the robot's software, simulation, control, localization, and auto
 
 ![Robot Teleoperation](<./Evidence/ezgif-74e767974417ee1a.gif>)
 
+**Sensors added in an inital testing world**
+
+![robot in gazebo world](<./Evidence/Screenshot 2026-12-16 141854.png>)
 
 ## Upcoming Work
 
-- [ ] Integrate simulated sensors.
 - [ ] Configure wheel odometry.
 - [ ] Implement EKF sensor fusion.
 - [ ] Perform SLAM and generate a map.
