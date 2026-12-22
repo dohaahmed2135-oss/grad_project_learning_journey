@@ -15,6 +15,11 @@ Each section contains its own progress updates, implementation evidence, upcomin
 - [x] Set up the initial ROS 2 development environment.
 - [x] Created and simulated a differential-drive robot using URDF/Xacro and Gazebo.
 - [x] Configured ROS 2 Control and keyboard teleoperation.
+- [x] Integrate simulated sensors.
+- [x] Implement sensor fusion and EKF localization.
+- [x] Perform SLAM and generate the environment map.
+- [x] Configure Nav2 for autonomous navigation.
+
 
 ### Currently in Progress
 
@@ -26,10 +31,6 @@ Each section contains its own progress updates, implementation evidence, upcomin
 ### Upcoming Work
 
 - [ ] Integrate the final 3D robot model into the simulation.
-- [ ] Integrate simulated sensors.
-- [ ] Implement sensor fusion and EKF localization.
-- [ ] Perform SLAM and generate the environment map.
-- [ ] Configure Nav2 for autonomous navigation.
 - [ ] Develop computer vision and object detection functionality.
 - [ ] Implement embedded motor control and sensor interfacing.
 - [ ] Integrate the different subsystems.
