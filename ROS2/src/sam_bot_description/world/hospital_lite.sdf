@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.8">
+    <world name="hospital_world">
+        <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+        <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+        <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+        <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+        <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+        <scene><ambient>0.7 0.7 0.7 1</ambient><shadows>false</shadows></scene>
+        <light type="directional" name="sun">
+            <cast_shadows>false</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+            <direction>-0.2 0.1 -0.9</direction>
+        </light>
+        <gravity>0 0 -9.8</gravity>
+        <physics name="p" type="ignored"><max_step_size>0.005</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+        <include><name>aws_robomaker_hospital_floor_01_floor_1</name><uri>model://aws_robomaker_hospital_floor_01_floor</uri><pose>0.011069 -0.041622 0 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_floor_01_walls_1</name><uri>model://aws_robomaker_hospital_floor_01_walls</uri><pose>-0.013823 -0.013783 0 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_nursesstation_01_1</name><uri>model://aws_robomaker_hospital_nursesstation_01</uri><pose>0 1.5 0 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_portal_1</name><uri>model://aws_robomaker_hospital_elevator_01_portal</uri><pose>-1.50654 19.4813 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_portal_2</name><uri>model://aws_robomaker_hospital_elevator_01_portal</uri><pose>1.51134 19.487 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_car_1</name><uri>model://aws_robomaker_hospital_elevator_01_car</uri><pose>-1.49587 19.35 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_car_2</name><uri>model://aws_robomaker_hospital_elevator_01_car</uri><pose>1.5407 19.35 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_door_1</name><uri>model://aws_robomaker_hospital_elevator_01_door</uri><pose>-1.51 19.35 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_elevator_01_door_2</name><uri>model://aws_robomaker_hospital_elevator_01_door</uri><pose>1.52843 19.3627 0.19 0 -0 0</pose><static>true</static></include>
+        <include><name>OpScrubs_1</name><uri>model://OpScrubs</uri><pose>-9.61916 -12.5112 0 0 -0 0</pose><static>true</static></include>
+        <include><name>OpScrubs_2</name><uri>model://OpScrubs</uri><pose>0.054597 4.05849 0 0 -0 3.12413</pose><static>true</static></include>
+        <include><name>PatientWheelChair_1</name><uri>model://PatientWheelChair</uri><pose>-5.46091 1.23577 0 0 -0 0</pose><static>true</static></include>
+        <include><name>OpScrubs_3</name><uri>model://OpScrubs</uri><pose>-5.38513 1.82526 0 0 -0 0</pose><static>true</static></include>
+        <include><name>TrolleyBed_1</name><uri>model://TrolleyBed</uri><pose>4.85934 -4.87229 0 0 -1e-06 0</pose><static>true</static></include>
+        <include><name>VisitorKidSit_1</name><uri>model://VisitorKidSit</uri><pose>-7.69163 6.9857 0 0 -0 1.56778</pose><static>true</static></include>
+        <include><name>FemaleVisitorSit_1</name><uri>model://FemaleVisitorSit</uri><pose>-7.61435 7.50057 0 0 -0 1.60052</pose><static>true</static></include>
+        <include><name>MaleVisitorSit_1</name><uri>model://MaleVisitorSit</uri><pose>6.41259 8.18749 0 0.000578 -0 -1.56624</pose><static>true</static></include>
+        <include><name>ElderLadyPatient_1</name><uri>model://ElderLadyPatient</uri><pose>-10.9972 0.231354 0.001655 0 -1e-06 0</pose><static>true</static></include>
+        <include><name>ElderLadyPatient_2</name><uri>model://ElderLadyPatient</uri><pose>-10.8133 -13.5925 0.001656 0 -0 -0.025052</pose><static>true</static></include>
+        <include><name>ElderMalePatient_1</name><uri>model://ElderMalePatient</uri><pose>-11.1165 -17.2377 0.001655 0 2e-06 0</pose><static>true</static></include>
+        <include><name>aws_robomaker_hospital_ramp_01_1</name><uri>model://aws_robomaker_hospital_ramp_01</uri><pose>-1.70996 16.3685 0 0 -0 0</pose><static>true</static></include>
+        <include><name>TrolleyBedPatient_1</name><uri>model://TrolleyBedPatient</uri><pose>-1.83202 -19.2612 0 0 -0 0</pose><static>true</static></include>
+        <include><name>TrolleyBed_2</name><uri>model://TrolleyBed</uri><pose>1.55325 -19.2199 -1e-06 0 -2e-06 0.007695</pose><static>true</static></include>
+        <include><name>OpScrubs_4</name><uri>model://OpScrubs</uri><pose>-0.93616 -18.2252 0 0 0 -3.12479</pose><static>true</static></include>
+        <include><name>OpScrubs_5</name><uri>model://OpScrubs</uri><pose>-2.66275 -18.9847 0 0 -0 1.57704</pose><static>true</static></include>
+        <include><name>PatientFSit_1</name><uri>model://PatientFSit</uri><pose>-10.8902 9.18683 0.228965 0 -0 1.58161</pose><static>true</static></include>
+        <include><name>MaleVisitorOnPhone_1</name><uri>model://MaleVisitorOnPhone</uri><pose>-0.760316 7.58474 0 0 0 -1.14974</pose><static>true</static></include>
+        <include><name>FemaleVisitor_1</name><uri>model://FemaleVisitor</uri><pose>0.416835 7.44353 0 0 -0 0</pose><static>true</static></include>
+        <include><name>MaleVisitorSit_2</name><uri>model://MaleVisitorSit</uri><pose>-5.98588 6.41261 0 0 -0 1.58808</pose><static>true</static></include>
+        <include><name>OpScrubs_6</name><uri>model://OpScrubs</uri><pose>-0.947112 -20.3884 0 0 -0 0</pose><static>true</static></include>
+        <include><name>MalePatientBed_1</name><uri>model://MalePatientBed</uri><pose>11.3771 -7.38891 0.001655 -1e-06 -5e-06 3.11598</pose><static>true</static></include>
+        <include><name>FemaleVisitorSit_2</name><uri>model://FemaleVisitorSit</uri><pose>7.85005 6.59766 0 0 0 -1.5621</pose><static>true</static></include>
+        <include><name>ElderMalePatient_2</name><uri>model://ElderMalePatient</uri><pose>-11.4089 -3.56744 0.001654 0 0 -0.009674</pose><static>true</static></include>
+    </world>
+</sdf>
