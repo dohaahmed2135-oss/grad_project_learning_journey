@@ -9,7 +9,7 @@
 <xacro:property name="wheel_ygap" value="0.025"/>
 <xacro:property name="wheel_zoff" value="0.05"/>
 <xacro:property name="wheel_xoff" value="0.12"/>
-<xacro:property name="caster_xoff" value="0.14"/>
+
 <xacro:macro name="box_inertia" params="m w h d">
     <inertial>
       <origin xyz="0 0 0" rpy="${pi/2} 0 ${pi/2}"/>
@@ -55,6 +55,7 @@
     <child link="base_footprint"/>
     <origin xyz="0 0 ${-(wheel_radius+wheel_zoff)}" rpy="0 0 0"/>
 </joint>
+
 <xacro:macro name="wheel" params="prefix x_reflect y_reflect">
     <link name="${prefix}_link">
     <visual>
@@ -82,32 +83,13 @@
     <axis xyz="0 1 0"/>
     </joint>
 </xacro:macro>
-<xacro:wheel prefix="drivewhl_l" x_reflect="-1" y_reflect="1"/>
-<xacro:wheel prefix="drivewhl_r" x_reflect="-1" y_reflect="-1"/>
-<link name="caster_link">
-  <visual>
-    <geometry>
-      <sphere radius="${((wheel_radius+wheel_zoff)-(base_height/2))}"/>
-    </geometry>
-    <material name="cyan">
-      <color rgba="0 1 1 1"/>
-    </material>
-  </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <sphere radius="${(wheel_radius+wheel_zoff-(base_height/2))}"/>
-      </geometry>
-    </collision>
 
-    <xacro:sphere_inertia m="0.5" r="${(wheel_radius+wheel_zoff-(base_height/2))}"/>
-</link>
-<joint name="caster_joint" type="fixed">   
-    <parent link="base_link"/>
-    <child link="caster_link"/>
-    <origin xyz="${caster_xoff} 0 ${-(base_height/2)}" rpy="0 0 0"/>
-</joint>
-
+<!-- Rear wheels -->
+<xacro:wheel prefix="drivewhl_l"  x_reflect="-1" y_reflect="1"/>
+<xacro:wheel prefix="drivewhl_r"  x_reflect="-1" y_reflect="-1"/>
+<!-- Front wheels (replacing caster) -->
+<xacro:wheel prefix="drivewhl_fl" x_reflect="1"  y_reflect="1"/>
+<xacro:wheel prefix="drivewhl_fr" x_reflect="1"  y_reflect="-1"/>
 
 <link name="lidar_link">
   <inertial>
@@ -129,7 +111,6 @@
   <child link="lidar_link"/>
   <origin xyz="0 0 0.12" rpy="0 0 0"/>
 </joint>
-
 
 <link name="imu_link"/>
 <joint name="imu_joint" type="fixed">
@@ -162,7 +143,11 @@
 </joint>
 
 <xacro:if value="$(arg use_sim)">
-  <gazebo reference="caster_link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <!-- Traction for all 4 wheels -->
+  <gazebo reference="drivewhl_l_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="drivewhl_r_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="drivewhl_fl_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="drivewhl_fr_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
 
   <ros2_control name="GazeboSimSystem" type="system">
     <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
@@ -174,6 +159,14 @@
       <command_interface name="velocity"/>
       <state_interface name="velocity"/><state_interface name="position"/>
     </joint>
+    <joint name="drivewhl_fl_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/><state_interface name="position"/>
+    </joint>
+    <joint name="drivewhl_fr_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="velocity"/><state_interface name="position"/>
+    </joint>
   </ros2_control>
 
   <gazebo>
@@ -181,6 +174,7 @@
       <parameters>$(find sam_bot_description)/config/controllers.yaml</parameters>
     </plugin>
   </gazebo>
+
   <gazebo reference="lidar_link">
     <sensor name="lidar" type="gpu_lidar">
       <topic>scan</topic>
@@ -207,6 +201,7 @@
       <always_on>true</always_on>
     </sensor>
   </gazebo>
+
   <gazebo reference="camera_link">
     <sensor name="camera" type="camera">
       <topic>camera/image_raw</topic>
