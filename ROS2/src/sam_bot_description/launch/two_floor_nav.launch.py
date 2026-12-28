@@ -60,6 +60,8 @@ def generate_launch_description():
         additional_env={
             'ROBOT': robot_name,
             'MAPS_DIR': os.path.join(pkg, 'maps'),
+            'TELEPORT_YAW': '-1.5708',   
+            'INITIAL_POSE_YAW': '0.0',
         },
     )
 
