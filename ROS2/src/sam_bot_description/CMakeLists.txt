@@ -11,8 +11,14 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 install(
-  DIRECTORY src launch rviz config world maps models
+  DIRECTORY src launch rviz config world models maps scripts
   DESTINATION share/${PROJECT_NAME}
+)
+install(
+  PROGRAMS
+    scripts/elevator_simple.py
+    scripts/multi_floor_goal.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)
