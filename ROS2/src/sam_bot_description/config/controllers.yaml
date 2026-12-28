@@ -7,9 +7,8 @@ controller_manager:
 diff_drive_controller:
   ros__parameters:
     use_sim_time: true
-    left_wheel_names: ["drivewhl_l_joint"]
-    right_wheel_names: ["drivewhl_r_joint"]
-    wheel_separation: 0.36
+    left_wheel_names:  ["drivewhl_l_joint", "drivewhl_fl_joint"]
+    right_wheel_names: ["drivewhl_r_joint", "drivewhl_fr_joint"]    wheel_separation: 0.36
     wheel_radius: 0.10
     base_frame_id: base_link
     odom_frame_id: odom
