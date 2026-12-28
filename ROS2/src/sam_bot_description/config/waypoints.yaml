@@ -1,0 +1,20 @@
+floors:
+  1: { map: floor1.yaml }
+  2: { map: floor2.yaml }
+
+elevators:
+  A:
+    1: { arrive: { x: -6.75, y: -0.93, yaw: 3.1416 } }
+    2: { arrive: { x: -6.75, y: -0.93, yaw: 3.1416 } }
+  B:
+    1: { arrive: { x: -6.41, y: 2.12, yaw: 3.1416 } }
+    2: { arrive: { x: -6.41, y: 2.12, yaw: 3.1416 } }
+
+waypoints:
+  # Floor 1
+  room_101: { floor: 1, x: 22.47, y: 9.47, yaw: 0.0 }
+  room_102: { floor: 1, x: 23.32, y: -6.17, yaw: -1.54 }
+
+  # Floor 2 (identical layout, same map coordinates)
+  room_201: { floor: 2, x: 22.47, y: 9.47, yaw: 0.0 }
+  room_202: { floor: 2, x: 23.32, y: -6.17, yaw: -1.54 }
